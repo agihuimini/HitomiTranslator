@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "HitomiTranslator",
+  "version": "1.0.0",
+  "description": "hitomi.la 일본어 만화를 한국어로 자동 번역",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "alarms",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://hitomi.la/*",
+    "https://*.hitomi.la/*",
+    "https://tessdata.projectnaptha.com/*",
+    "https://fonts.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "dist/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://hitomi.la/*"],
+      "js": ["dist/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "dist/popup.html",
+    "default_icon": {
+      "16": "public/icons/icon16.png",
+      "48": "public/icons/icon48.png",
+      "128": "public/icons/icon128.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["dist/*", "public/tesseract/*", "public/icons/*"],
+      "matches": ["https://hitomi.la/*"]
+    }
+  ]
+}
